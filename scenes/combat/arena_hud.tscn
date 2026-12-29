@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/fontes/Jersey10-Regular.ttf" id="font"]
+[ext_resource type="Script" path="res://scripts/quay_controls.gd" id="ui"]
+[ext_resource type="Script" path="res://scripts/quay_settings.gd" id="settings"]
+[ext_resource type="Script" path="res://scripts/core/skate_lock_icon.gd" id="lock"]
+
+[node name="Overlay" type="CanvasLayer"]
+
+[node name="Controls" type="Control" parent="."]
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("ui")
+
+[node name="SkateLock" type="Node2D" parent="."]
+position = Vector2(86, 15)
+texture_filter = 1
+script = ExtResource("lock")
+
+[node name="Settings" type="Control" parent="."]
+process_mode = 3
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("settings")
+menu_font = ExtResource("font")

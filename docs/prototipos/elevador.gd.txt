@@ -1,0 +1,78 @@
+extends AnimatableBody2D
+## Um único piso guia colisão, sapatas, contrapesos e lente. O eixo fica na soleira.
+const LARGURA:=136.0
+const ALTO:=118.0
+const BAIXO:=262.0
+const DURACAO:=2.7
+var sobe:bool
+var piso:float
+var tempo:=0.0
+var fracao:=0.0
+var viajando:=false
+var chegou:=false
+var grade:=0.0
+
+func _init(centro:float,subida:bool) -> void:
+ sobe=subida
+ position.x=centro
+ repor()
+ var forma:=CollisionShape2D.new()
+ forma.shape=RectangleShape2D.new()
+ forma.shape.size=Vector2(LARGURA,14)
+ forma.position.y=7
+ add_child(forma)
+
+func repor() -> void:
+ tempo=0
+ fracao=0
+ viajando=false
+ chegou=false
+ grade=1.0 if sobe else 0.0
+ piso=BAIXO if sobe else ALTO
+ position.y=piso
+
+func fechar(fechada:bool,dt:float) -> void:
+ grade=move_toward(grade,1.0 if fechada else 0.0,dt*4.0)
+
+func cobre(x:float) -> bool:
+ return absf(x-position.x)<=LARGURA*0.5
+
+func embarcar(dt:float,h:CharacterBody2D) -> bool:
+ if chegou or viajando or h.position.x<position.x:return false
+ # Aguarde o contato real. Saltos e esquivas não podem pular a troca de andar.
+ h.position.x=position.x
+ h.velocity.x=0
+ if not h.is_on_floor() or absf(h.position.y-position.y)>1 or h.golpe>0 or h.impulso>0:return false
+ h.rua.interromper()
+ h.gesto.limpar()
+ h.fila=0
+ h.fila_ataque=0
+ h.fila_especial=0
+ h.solicitar_troca=false
+ h.agachado=false
+ h.em_disparo=false
+ h.arranque=0
+ h.freio=0.10
+ h.inspirar=0
+ h.pose()
+ viajando=true
+ mover_piso(dt)
+ return true
+
+# AnimatableBody2D entrega a posição solicitada no próximo passo de física.
+func mover_piso(dt:float) -> void:
+ tempo+=dt
+ if tempo>DURACAO or is_equal_approx(tempo,DURACAO):tempo=DURACAO
+ var fase:=smoothstep(0.0,DURACAO,tempo)
+ position.y=lerpf(BAIXO,ALTO,fase) if sobe else lerpf(ALTO,BAIXO,fase)
+
+func transportar(dt:float,h:CharacterBody2D) -> void:
+ # Amostra do passo corrente, antes de pedir o próximo ao servidor de física.
+ piso=position.y
+ h.em_transporte(dt)
+ fracao=inverse_lerp(BAIXO,ALTO,piso) if sobe else inverse_lerp(ALTO,BAIXO,piso)
+ if tempo>=DURACAO:
+  chegou=true
+  viajando=false
+ else:
+  mover_piso(dt)

@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/rasura/player_frames.tres" id="frames"]
+[ext_resource type="Resource" path="res://scripts/player/player_tuning.tres" id="tune"]
+[ext_resource type="PackedScene" path="res://scenes/combat/player_sheets.tscn" id="skater"]
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="control"]
+[ext_resource type="Script" path="res://scripts/combat/strike_area.gd" id="hit"]
+
+[sub_resource type="RectangleShape2D" id="PlayerHurt"]
+resource_local_to_scene = true
+size = Vector2(15, 36)
+
+[sub_resource type="RectangleShape2D" id="PlayerHit"]
+resource_local_to_scene = true
+size = Vector2(22, 14)
+
+[node name="Player" instance=ExtResource("skater")]
+disable_mode = 2
+slide_on_ceiling = false
+script = ExtResource("control")
+tuning = ExtResource("tune")
+bail_speed = 140.0
+bail_duration = 0.38
+
+[node name="Silhouette" parent="Visual" index="1"]
+sprite_frames = ExtResource("frames")
+texture_filter = 1
+
+[node name="Hurtbox" type="Area2D" parent="." groups=["hurtboxes"]]
+disable_mode = 2
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -19)
+shape = SubResource("PlayerHurt")
+
+[node name="Hitbox" type="Area2D" parent="."]
+disable_mode = 2
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+monitorable = false
+script = ExtResource("hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 0)
+shape = SubResource("PlayerHit")

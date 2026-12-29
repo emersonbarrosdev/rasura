@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/combat/player_sheets.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/camera.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="Left"]
+size = Vector2(4256, 160)
+
+[sub_resource type="RectangleShape2D" id="Right"]
+size = Vector2(3864, 160)
+
+[sub_resource type="RectangleShape2D" id="Catch"]
+size = Vector2(72, 146)
+
+[sub_resource type="ConvexPolygonShape2D" id="RampLeft"]
+points = PackedVector2Array(160, 5, 190, 14, 160, 14)
+
+[sub_resource type="ConvexPolygonShape2D" id="RampRight"]
+points = PackedVector2Array(202, 14, 232, 5, 232, 14)
+
+[sub_resource type="Gradient" id="Seams"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.027778, 0.333333, 0.361111, 0.666667, 0.694444)
+colors = PackedColorArray(0.42, 0.44, 0.51, 1, 0, 0, 0, 0, 0.26, 0.27, 0.32, 1, 0, 0, 0, 0, 0.26, 0.27, 0.32, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="FloorMarks"]
+gradient = SubResource("Seams")
+width = 72
+height = 7
+fill_to = Vector2(1, 0)
+
+[sub_resource type="RectangleShape2D" id="End"]
+size = Vector2(16, 512)
+
+[node name="Playground" type="Node2D"]
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.078431375, 0.078431375, 0.09411765, 1)
+polygon = PackedVector2Array(-4200, -512, 4200, -512, 4200, 512, -4200, 512)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 164)
+collision_layer = 1
+collision_mask = 2
+
+[node name="LeftFloor" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-1968, 80)
+shape = SubResource("Left")
+
+[node name="RightFloor" type="CollisionShape2D" parent="Ground"]
+position = Vector2(2164, 80)
+shape = SubResource("Right")
+
+[node name="Recovery" type="CollisionShape2D" parent="Ground"]
+position = Vector2(196, 87)
+shape = SubResource("Catch")
+
+[node name="LeftRamp" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RampLeft")
+
+[node name="RightRamp" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RampRight")
+
+[node name="LeftBlock" type="Polygon2D" parent="Ground"]
+color = Color(0.167, 0.167, 0.198, 1)
+polygon = PackedVector2Array(-4096, 0, 160, 0, 160, 160, -4096, 160)
+
+[node name="RightBlock" type="Polygon2D" parent="Ground"]
+color = Color(0.167, 0.167, 0.198, 1)
+polygon = PackedVector2Array(232, 0, 4096, 0, 4096, 160, 232, 160)
+
+[node name="LowerBlock" type="Polygon2D" parent="Ground"]
+color = Color(0.119, 0.134, 0.151, 1)
+polygon = PackedVector2Array(160, 5, 190, 14, 202, 14, 232, 5, 232, 160, 160, 160)
+
+[node name="LeftEdge" type="Polygon2D" parent="Ground"]
+color = Color(0.32, 0.32, 0.37, 1)
+polygon = PackedVector2Array(-4096, 0, 160, 0, 160, 5, 158, 5, 158, 2, -4096, 2)
+
+[node name="RightEdge" type="Polygon2D" parent="Ground"]
+color = Color(0.32, 0.32, 0.37, 1)
+polygon = PackedVector2Array(232, 0, 4096, 0, 4096, 2, 234, 2, 234, 5, 232, 5)
+
+[node name="LeftLip" type="Polygon2D" parent="Ground"]
+color = Color(0.72, 0.75, 0.81, 1)
+polygon = PackedVector2Array(152, 0, 160, 0, 160, 7, 158, 7, 158, 2, 152, 2)
+
+[node name="RightLip" type="Polygon2D" parent="Ground"]
+color = Color(0.72, 0.75, 0.81, 1)
+polygon = PackedVector2Array(232, 0, 240, 0, 240, 2, 234, 2, 234, 7, 232, 7)
+
+[node name="RecoveryEdge" type="Polygon2D" parent="Ground"]
+color = Color(0.33, 0.64, 0.62, 1)
+polygon = PackedVector2Array(160, 5, 190, 14, 202, 14, 232, 5, 232, 7, 202, 16, 190, 16, 160, 7)
+
+[node name="LeftMarks" type="Sprite2D" parent="Ground"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-4028, 2)
+texture = SubResource("FloorMarks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4188, 7)
+
+[node name="RightMarks" type="Sprite2D" parent="Ground"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(242, 2)
+texture = SubResource("FloorMarks")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 3854, 7)
+
+[node name="LeftLimit" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-4076, -128)
+shape = SubResource("End")
+
+[node name="RightLimit" type="CollisionShape2D" parent="Ground"]
+position = Vector2(4076, -128)
+shape = SubResource("End")
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(0, 164)
+dash_duration = 0.216666
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(0, -9)
+zoom = Vector2(0.375, 0.375)
+process_callback = 0
+limit_left = -4096
+limit_right = 4096
+position_smoothing_enabled = true
+position_smoothing_speed = 9.0
+script = ExtResource("2")
+target = NodePath("../Player")

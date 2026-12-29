@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_tuning.gd" id="profile"]
+
+[resource]
+script = ExtResource("profile")
+walk_speed = 134.0
+run_speed = 204.0
+acceleration = 3000.0
+braking = 3600.0
+turn_acceleration = 4650.0
+air_acceleration = 1650.0
+air_braking = 1300.0
+coyote_time = 0.1
+jump_buffer = 0.12
+corner_pixels = 2
+hitstop = 0.045
+shake_pixels = 1.6
+recoil = 175.0
+invulnerable_time = 0.64
+punch_damage = 12
+punch_center = Vector2(16, -25)
+punch_size = Vector2(22, 14)

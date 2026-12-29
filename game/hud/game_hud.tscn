@@ -1,0 +1,189 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/hud/game_hud.gd" id="1"]
+[ext_resource type="Script" path="res://game/hud/virtual_joystick.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/combate/boss_health_bar.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://game/weapon_wheel.tscn" id="4"]
+[ext_resource type="FontFile" path="res://assets/fontes/Jersey10-Regular.ttf" id="5"]
+
+[ext_resource type="PackedScene" path="res://game/hud/upgrade_selection_ui.tscn" id="6"]
+
+[ext_resource type="Script" path="res://game/hud/progress_info.gd" id="7"]
+
+[sub_resource type="StyleBoxFlat" id="Fundo"]
+bg_color = Color(0.29, 0.11, 0.16, 1)
+
+[sub_resource type="StyleBoxFlat" id="Vida"]
+bg_color = Color(1, 0.19, 0.27, 1)
+
+[sub_resource type="StyleBoxFlat" id="Prancha"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CircleShape2D" id="Toque"]
+radius = 16.0
+
+[node name="GameHUD" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1")
+
+[node name="TopLeftStatus" type="VBoxContainer" parent="."]
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 93.0
+offset_bottom = 29.0
+mouse_filter = 2
+texture_filter = 1
+theme_override_constants/separation = 1
+
+[node name="HealthBar" type="ProgressBar" parent="TopLeftStatus"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Fundo")
+theme_override_styles/fill = SubResource("Vida")
+max_value = 4.0
+step = 0.5
+value = 4.0
+show_percentage = false
+
+[node name="SkateBar" type="ProgressBar" parent="TopLeftStatus"]
+custom_minimum_size = Vector2(54, 2)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("Fundo")
+theme_override_styles/fill = SubResource("Prancha")
+value = 100.0
+show_percentage = false
+
+[node name="WeaponAndLootRow" type="HBoxContainer" parent="TopLeftStatus"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="TopLeftStatus/WeaponAndLootRow"]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WeaponLabel" type="Label" parent="TopLeftStatus/WeaponAndLootRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.92, 0.83, 1)
+text = "SKATE"
+vertical_alignment = 1
+
+[node name="LootCounter" type="Label" parent="TopLeftStatus/WeaponAndLootRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(1, 0.71, 0.51, 1)
+text = "FITAS 0/1"
+vertical_alignment = 1
+
+[node name="BossHealthBar" parent="." instance=ExtResource("3")]
+
+[node name="WeaponWheel" parent="." instance=ExtResource("4")]
+
+[node name="TouchControls" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+
+[node name="VirtualStickArea" type="Control" parent="TouchControls"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 157.0
+offset_right = 73.0
+offset_bottom = 217.0
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="StickBase" type="TextureRect" parent="TouchControls/VirtualStickArea"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 54.0
+offset_bottom = 54.0
+mouse_filter = 2
+
+[node name="StickKnob" type="TextureRect" parent="TouchControls/VirtualStickArea"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="ActionButtons" type="Control" parent="TouchControls"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 136.0
+offset_right = 371.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="BtnJump" type="TouchScreenButton" parent="TouchControls/ActionButtons"]
+position = Vector2(142, 41)
+shape = SubResource("Toque")
+shape_visible = false
+action = "jump"
+
+[node name="BtnAttack" type="TouchScreenButton" parent="TouchControls/ActionButtons"]
+position = Vector2(96, 41)
+shape = SubResource("Toque")
+shape_visible = false
+action = "special"
+
+[node name="BtnDash" type="TouchScreenButton" parent="TouchControls/ActionButtons"]
+position = Vector2(54, 41)
+shape = SubResource("Toque")
+shape_visible = false
+action = "dash"
+
+[node name="BtnSkate" type="TouchScreenButton" parent="TouchControls/ActionButtons"]
+position = Vector2(8, 41)
+shape = SubResource("Toque")
+shape_visible = false
+action = "ride"
+
+[node name="BtnCycle" type="TouchScreenButton" parent="TouchControls/ActionButtons"]
+position = Vector2(8, 3)
+shape = SubResource("Toque")
+shape_visible = false
+action = "cycle"
+
+[node name="BtnPunch" type="TouchScreenButton" parent="TouchControls/ActionButtons"]
+position = Vector2(54, 3)
+shape = SubResource("Toque")
+shape_visible = false
+action = "punch"
+
+[node name="BtnKick" type="TouchScreenButton" parent="TouchControls/ActionButtons"]
+position = Vector2(96, 3)
+shape = SubResource("Toque")
+shape_visible = false
+action = "kick"
+
+[node name="BtnWheel" type="TouchScreenButton" parent="TouchControls/ActionButtons"]
+position = Vector2(138, 3)
+shape = SubResource("Toque")
+shape_visible = false
+action = "weapon_wheel"
+
+[node name="ProgressInfo" type="Control" parent="."]
+mouse_filter = 2
+script = ExtResource("7")
+
+[node name="UpgradeSelectionUI" parent="." instance=ExtResource("6")]

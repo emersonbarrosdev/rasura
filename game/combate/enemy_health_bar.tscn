@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/combate/enemy_health_bar.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="Base"]
+bg_color = Color(0.052, 0.02, 0.056, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Vida"]
+bg_color = Color(0.901961, 0.180392, 0.180392, 1)
+
+[node name="EnemyHealthBar" type="ProgressBar"]
+visible = false
+z_as_relative = false
+z_index = 9
+offset_left = -16.0
+offset_top = -36.0
+offset_right = 16.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("Base")
+theme_override_styles/fill = SubResource("Vida")
+show_percentage = false
+script = ExtResource("1")

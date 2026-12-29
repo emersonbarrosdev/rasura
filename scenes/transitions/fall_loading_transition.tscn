@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/core/fall_loading_transition.gd" id="fall"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/player/player_sheets.tres" id="frames"]
+
+[sub_resource type="Animation" id="Wake"]
+resource_name = "wake_up"
+length = 0.64
+tracks/0/type = "value"
+tracks/0/path = NodePath("Skater:position")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.24, 0.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(192, 48), Vector2(192, 85), Vector2(192, 130), Vector2(192, 130)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Skater:animation")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.40),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"fall", &"land", &"idle"]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Skater:modulate")
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.52, 0.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1,1,1,0), Color(1,1,1,1), Color(1,1,1,1), Color(1,1,1,0)]
+}
+
+[sub_resource type="Animation" id="Ascend"]
+resource_name = "ascend"
+length = 0.64
+tracks/0/type = "value"
+tracks/0/path = NodePath("Skater:position")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.24, 0.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(192, 144), Vector2(192, 144), Vector2(192, 112), Vector2(192, 38)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Skater:animation")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.50),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"land", &"jump", &"apex"]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Skater:modulate")
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.52, 0.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1,1,1,0), Color(1,1,1,1), Color(1,1,1,1), Color(1,1,1,0)]
+}
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = { &"ascend": SubResource("Ascend"), &"wake_up": SubResource("Wake") }
+
+[node name="FallLoadingTransition" type="CanvasLayer"]
+layer = 100
+script = ExtResource("fall")
+
+[node name="Ink" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.033, 0.029, 0.084, 1)
+
+[node name="Skater" type="AnimatedSprite2D" parent="."]
+position = Vector2(192, 48)
+scale = Vector2(0.5, 0.5)
+texture_filter = 1
+sprite_frames = ExtResource("frames")
+animation = &"fall"
+offset = Vector2(0, -48)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = { &"": SubResource("Library") }

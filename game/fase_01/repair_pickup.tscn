@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/fase_01/collectible_item.tscn" id="1"]
+
+[node name="RepairPickup" instance=ExtResource("1")]
+item_type = 0
+amount = 25
+
+[node name="Efeitos" parent="." index="2"]
+cor = Color(1,0.5,0.18,1)
+intensidade = 0.65

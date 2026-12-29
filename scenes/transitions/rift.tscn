@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/zones/transition_zone.gd" id="zone"]
+
+[ext_resource type="Script" path="res://scripts/fx/rift_ink.gd" id="ink"]
+
+[sub_resource type="RectangleShape2D" id="Rift"]
+size = Vector2(15, 48)
+
+[node name="Rift" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("zone")
+
+[node name="Trigger" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("Rift")
+
+[node name="Ink" type="Node2D" parent="."]
+texture_filter = 1
+script = ExtResource("ink")

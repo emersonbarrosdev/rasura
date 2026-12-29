@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/combat/player_sheets.tscn" id="skater"]
+[ext_resource type="Script" path="res://game/heroi.gd" id="1"]
+[ext_resource type="Script" path="res://game/skateboard_system.gd" id="4"]
+
+[node name="Heroi" instance=ExtResource("skater")]
+platform_floor_layers = 1
+script = ExtResource("1")
+urbano = true
+
+[node name="SkateboardSystem" type="Node" parent="."]
+script = ExtResource("4")

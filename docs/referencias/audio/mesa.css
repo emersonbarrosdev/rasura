@@ -1,0 +1,79 @@
+@font-face{font-family:Jersey;src:url(../../../assets/fontes/Jersey10-Regular.ttf)}
+:root{color-scheme:dark;--ink:#fff1d9;--sub:#c5aaa8;--rose:#ff6874;--peach:#ffaf6e;--line:#433038;--bg:#100f13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+.frame{width:min(100% - 44px,1060px);margin:auto}
+button,input{font:inherit;accent-color:var(--rose);cursor:pointer}
+button{color:var(--ink);border:1px solid var(--line);background:#20191fbf;border-radius:4px}
+button:hover,a:hover{color:white;border-color:var(--rose)}
+button:focus-visible,input:focus-visible,a:focus-visible,.wave:focus-within{outline:2px solid var(--peach);outline-offset:3px}
+a{color:var(--peach);text-underline-offset:3px}
+.bar,.title,.vol,.transport,#versions,#versions button,nav,#marks,.rowplay{display:flex;align-items:center;gap:14px}
+.bar{height:64px;font:21px Jersey,monospace;color:var(--sub);letter-spacing:1px}
+.bar strong{font-size:32px;color:var(--ink)}
+.bar a{margin-left:auto;text-decoration:none;font:14px system-ui}
+.bar i{display:inline-block;height:20px;width:5px;background:var(--rose);margin:0 22px 0 6px;box-shadow:7px -4px var(--rose),14px 2px var(--rose)}
+.mixer{background:linear-gradient(100deg,#1c141af7 5%,#1a1218a0 65%,#36182450),linear-gradient(0deg,#160f16 0%,transparent 75%),url(../../../assets/ambiente/baia_87.png) center 56%/cover;border:1px solid #624048;border-top:3px solid var(--rose);padding:24px 30px 21px}
+.title{justify-content:space-between}
+.micro,#time,td:nth-child(3),.file,th{font:13px monospace;letter-spacing:.4px}
+.micro{color:var(--peach)}
+h1,h2{font:68px/.93 Jersey,monospace;margin:4px 0 0;font-weight:normal}
+h2{font-size:42px}
+.vol,.hint,small,footer p{color:var(--sub);font:14px/1.5 system-ui,sans-serif}
+.vol{color:var(--ink);background:#100f13cc;padding:6px 12px}
+#volume{width:94px}
+#versions{margin:21px 0;gap:10px}
+#versions button{flex:1;text-align:left;background:#151116e8;padding:13px 14px;font:27px/1 Jersey,monospace}
+#versions b{font:36px/1 Jersey,monospace;color:var(--sub);background:#33272d;text-align:center;width:37px;flex-shrink:0}
+#versions [aria-pressed=true]{background:#411f2bf5;border-color:var(--rose)}
+#versions [aria-pressed=true] b,#toggle,.rowplay.playing span{background:var(--rose);color:#180f14}
+#versions small{display:block;font-size:13px}
+.transport{gap:18px}
+#toggle{font-size:24px;border:0;width:55px;height:55px}
+#toggle:hover{background:var(--peach)}
+.wave{flex:1;position:relative;height:66px}
+canvas,#seek{width:100%;height:100%;position:absolute;margin:0}
+#seek{opacity:0}
+#time{white-space:nowrap}
+#marks,nav{gap:6px;flex-wrap:wrap}
+#marks{margin:14px 0}
+#marks button,nav button{padding:5px 10px;font-size:14px}
+#marks button{background:#161217b0;color:#eeded9}
+#marks .on,nav button[aria-pressed=true]{color:var(--peach);border-color:#b37b59;background:#38241f}
+.hint{margin:10px 0 0}
+#library{margin:28px 0}
+h2 small{vertical-align:middle;font-family:monospace}
+#search{background:#20191f;color:var(--ink);padding:9px 14px;border:1px solid var(--line);border-radius:4px;cursor:text;width:min(100%,320px)}
+nav{margin:17px 0}
+.scroll{max-height:510px;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{color:var(--sub);text-transform:uppercase;position:sticky;top:0;background:#241c22}
+th,td{padding:10px 12px}
+td{border-bottom:1px solid #34272f;font-size:14px}
+td a{text-decoration:none}
+td a:hover{text-decoration:underline}
+td:last-child a{color:var(--sub)}
+tr:hover{background:#1f171d}
+.rowplay{background:none;border:0;padding:0;text-align:left}
+.rowplay span{color:var(--rose);background:#39212a;min-width:30px;height:30px;line-height:30px;text-align:center}
+.rowplay:hover,.rowplay.playing{color:var(--rose)}
+footer{border-top:1px solid var(--line);padding:20px 0 40px}
+@media(max-width:760px){
+.frame{width:calc(100% - 22px)}
+.bar span,td:nth-child(4),th:nth-child(4),.vol{display:none}
+.mixer{padding:16px}
+h1{font-size:52px}
+h2{font-size:36px}
+#versions{display:grid;gap:5px;margin:12px 0}
+#versions button{padding:7px;font-size:23px}
+#versions small{display:inline-block;margin-left:9px;font-size:11px}
+#versions b{font-size:28px;width:27px}
+#library .title{align-items:start;flex-direction:column}
+#search{width:100%}
+th,td{padding:8px 5px;font-size:12px}
+.rowplay{gap:6px;overflow-wrap:anywhere}
+#toggle{width:40px;height:40px;font-size:18px}
+.transport{gap:9px}
+#marks button,nav button{font-size:12px;padding:4px 7px}
+#time{font-size:11px}
+}

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/rasura/portrait_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/ui/rasura_portrait.gd" id="control"]
+
+[node name="RasuraPortrait" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = ExtResource("frames")
+animation = &"portrait_idle"
+script = ExtResource("control")

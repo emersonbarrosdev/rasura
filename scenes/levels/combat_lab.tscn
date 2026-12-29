@@ -1,0 +1,149 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/combat/player_sheets.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/combat/training_target.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/combat/loot.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ladder_zone.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/levels/water_zone.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/camera.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/combat/training_hud.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/combat/lab.gd" id="8"]
+
+[ext_resource type="Script" path="res://scripts/fx/ink_deaths.gd" id="9"]
+
+[sub_resource type="RectangleShape2D" id="Apron"]
+size = Vector2(900,180)
+
+[sub_resource type="RectangleShape2D" id="Landing"]
+size = Vector2(372,180)
+
+[sub_resource type="RectangleShape2D" id="Bottom"]
+size = Vector2(228,76)
+
+[sub_resource type="RectangleShape2D" id="West"]
+size = Vector2(16,460)
+
+[sub_resource type="RectangleShape2D" id="East"]
+size = Vector2(16,460)
+
+[sub_resource type="RectangleShape2D" id="Duct"]
+size = Vector2(92,16)
+
+[sub_resource type="RectangleShape2D" id="Catwalk"]
+size = Vector2(188,12)
+
+[node name="CombatLab" type="Node2D"]
+texture_filter = 1
+script = ExtResource("8")
+
+[node name="Structure" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 6
+
+[node name="Apron" type="CollisionShape2D" parent="Structure"]
+position = Vector2(450,330)
+shape = SubResource("Apron")
+
+
+[node name="Landing" type="CollisionShape2D" parent="Structure"]
+position = Vector2(1314,330)
+shape = SubResource("Landing")
+
+
+[node name="Bottom" type="CollisionShape2D" parent="Structure"]
+position = Vector2(1014,382)
+shape = SubResource("Bottom")
+
+
+[node name="West" type="CollisionShape2D" parent="Structure"]
+position = Vector2(-8,140)
+shape = SubResource("West")
+
+
+[node name="East" type="CollisionShape2D" parent="Structure"]
+position = Vector2(1508,140)
+shape = SubResource("East")
+
+
+[node name="Duct" type="CollisionShape2D" parent="Structure"]
+position = Vector2(520,200)
+shape = SubResource("Duct")
+
+
+[node name="Deck" type="StaticBody2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="Catwalk" type="CollisionShape2D" parent="Deck"]
+position = Vector2(712,150)
+shape = SubResource("Catwalk")
+one_way_collision = true
+
+[node name="Ladder" parent="." instance=ExtResource("4")]
+position = Vector2(659,240)
+
+[node name="Water" parent="." instance=ExtResource("5")]
+position = Vector2(900,246)
+size = Vector2(228,98)
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(90,240)
+
+[node name="Contact" parent="." instance=ExtResource("2")]
+position = Vector2(214,240)
+
+[node name="Dodge" parent="." instance=ExtResource("2")]
+position = Vector2(358,240)
+behavior = 2
+
+[node name="Retreat" parent="." instance=ExtResource("2")]
+position = Vector2(1310,240)
+behavior = 1
+
+[node name="Repair" parent="." instance=ExtResource("3")]
+position = Vector2(291,225)
+refresh = 4.0
+
+[node name="Heart" parent="." instance=ExtResource("3")]
+position = Vector2(520,225)
+kind = "life"
+refresh = 5.0
+
+[node name="RedJacket" parent="." instance=ExtResource("3")]
+position = Vector2(758,129)
+kind = "red_jacket"
+
+[node name="Stamina" parent="." instance=ExtResource("3")]
+position = Vector2(613,225)
+kind = "stamina"
+refresh = 3.0
+
+[node name="Special" parent="." instance=ExtResource("3")]
+position = Vector2(858,225)
+kind = "special"
+refresh = 4.0
+
+[node name="Spare" parent="." instance=ExtResource("3")]
+position = Vector2(1200,225)
+refresh = 4.0
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+zoom = Vector2(0.55,0.55)
+process_callback = 0
+limit_left = 0
+limit_right = 1500
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+script = ExtResource("6")
+target = NodePath("../Player")
+floor_ratio = 0.63
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Meters" type="Control" parent="HUD"]
+texture_filter = 1
+mouse_filter = 2
+script = ExtResource("7")
+
+[node name="InkDeaths" type="Node2D" parent="."]
+script = ExtResource("9")
+targets = Array[NodePath]([NodePath("../Contact"), NodePath("../Dodge"), NodePath("../Retreat")])

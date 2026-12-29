@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/fase_01/collectible_item.tscn" id="1"]
+
+[node name="HealthPickup" instance=ExtResource("1")]
+item_type = 1
+amount = 3
+
+[node name="Efeitos" parent="." index="2"]
+cor = Color(0.25,1,0.72,1)
+intensidade = 0.65

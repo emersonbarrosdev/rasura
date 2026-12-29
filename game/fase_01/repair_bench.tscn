@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/fase_01/repair_bench.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/fase_01/efeitos.tscn" id="2"]
+[sub_resource type="RectangleShape2D" id="Sensor"]
+size = Vector2(44, 42)
+
+[node name="RepairBench" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+z_index = 3
+script = ExtResource("1")
+
+[node name="Contato" type="CollisionShape2D" parent="."]
+position = Vector2(0, -21)
+shape = SubResource("Sensor")
+
+[node name="Efeitos" parent="." instance=ExtResource("2")]
+position = Vector2(0, -25)
+cor = Color(1, 0.44, 0.18, 1)
+intensidade = 1.25

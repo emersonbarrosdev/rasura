@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://art/criaturas/borrador.png" id="1"]
+[sub_resource type="AtlasTexture" id="p00"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 56, 56)
+[sub_resource type="AtlasTexture" id="p01"]
+atlas = ExtResource("1")
+region = Rect2(56, 0, 56, 56)
+[sub_resource type="AtlasTexture" id="p02"]
+atlas = ExtResource("1")
+region = Rect2(112, 0, 56, 56)
+[sub_resource type="AtlasTexture" id="p03"]
+atlas = ExtResource("1")
+region = Rect2(168, 0, 56, 56)
+[sub_resource type="AtlasTexture" id="p10"]
+atlas = ExtResource("1")
+region = Rect2(0, 56, 56, 56)
+[sub_resource type="AtlasTexture" id="p11"]
+atlas = ExtResource("1")
+region = Rect2(56, 56, 56, 56)
+[sub_resource type="AtlasTexture" id="p12"]
+atlas = ExtResource("1")
+region = Rect2(112, 56, 56, 56)
+[sub_resource type="AtlasTexture" id="p13"]
+atlas = ExtResource("1")
+region = Rect2(168, 56, 56, 56)
+[sub_resource type="AtlasTexture" id="p20"]
+atlas = ExtResource("1")
+region = Rect2(0, 112, 56, 56)
+[sub_resource type="AtlasTexture" id="p21"]
+atlas = ExtResource("1")
+region = Rect2(56, 112, 56, 56)
+[sub_resource type="AtlasTexture" id="p22"]
+atlas = ExtResource("1")
+region = Rect2(112, 112, 56, 56)
+[sub_resource type="AtlasTexture" id="p30"]
+atlas = ExtResource("1")
+region = Rect2(0, 168, 56, 56)
+[sub_resource type="AtlasTexture" id="p31"]
+atlas = ExtResource("1")
+region = Rect2(56, 168, 56, 56)
+[sub_resource type="AtlasTexture" id="p32"]
+atlas = ExtResource("1")
+region = Rect2(112, 168, 56, 56)
+[resource]
+animations = [{"name": &"enemy_patrol", "speed": 10.0, "loop": true, "frames": [{"duration": 1.0, "texture": SubResource("p00")}, {"duration": 1.0, "texture": SubResource("p01")}, {"duration": 1.0, "texture": SubResource("p02")}, {"duration": 1.0, "texture": SubResource("p03")}]},
+{"name": &"enemy_attack", "speed": 10.0, "loop": false, "frames": [{"duration": 1.0, "texture": SubResource("p10")}, {"duration": 1.0, "texture": SubResource("p11")}, {"duration": 1.0, "texture": SubResource("p12")}, {"duration": 1.0, "texture": SubResource("p13")}]},
+{"name": &"enemy_block_backstep", "speed": 10.0, "loop": false, "frames": [{"duration": 1.0, "texture": SubResource("p20")}, {"duration": 1.0, "texture": SubResource("p21")}, {"duration": 1.0, "texture": SubResource("p22")}]},
+{"name": &"enemy_hurt_ko", "speed": 10.0, "loop": false, "frames": [{"duration": 1.0, "texture": SubResource("p30")}, {"duration": 1.0, "texture": SubResource("p31")}, {"duration": 1.0, "texture": SubResource("p32")}]}]

@@ -1,0 +1,57 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/rasura/portraits/portrait_idle.png" id="1_8el2d"]
+[ext_resource type="Texture2D" path="res://assets/rasura/portraits/portrait_talk.png" id="2_268g1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_le8sp"]
+atlas = ExtResource("1_8el2d")
+region = Rect2(0, 0, 56, 56)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djvhn"]
+atlas = ExtResource("2_268g1")
+region = Rect2(0, 0, 56, 56)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htyau"]
+atlas = ExtResource("2_268g1")
+region = Rect2(56, 0, 56, 56)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nyfn"]
+atlas = ExtResource("2_268g1")
+region = Rect2(112, 0, 56, 56)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cked5"]
+atlas = ExtResource("2_268g1")
+region = Rect2(168, 0, 56, 56)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_le8sp")
+}],
+"loop": 0,
+"name": &"portrait_idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djvhn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htyau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8nyfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cked5")
+}],
+"loop": 1,
+"name": &"portrait_talk",
+"speed": 9.0
+}]

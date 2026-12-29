@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/fase_01/health_pickup.tscn" id="1"]
+
+[node name="SmallHealthPickup" instance=ExtResource("1")]
+amount = 1
+bob_height = 2.0
+
+[node name="Efeitos" parent="." index="2"]
+cor = Color(0.49, 1, 0.38, 1)
+intensidade = 0.45

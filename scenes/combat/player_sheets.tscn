@@ -1,0 +1,310 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/skate_gate.gd" id="gate"]
+
+[ext_resource type="Script" path="res://scripts/player_sheet_controller.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/visual.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/player/gm_feel_locomotion.gd" id="feel"]
+[ext_resource type="Script" path="res://scripts/ghost_trail.gd" id="3"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/player/player_sheets.tres" id="4"]
+[ext_resource type="AnimationLibrary" path="res://art/impulsos_treino.tres" id="5"]
+[ext_resource type="Shader" path="res://art/eco_neon.gdshader" id="6"]
+
+[ext_resource type="Script" path="res://scripts/combat/effects.gd" id="combat"]
+[ext_resource type="Script" path="res://scripts/combat/idle_tricks.gd" id="idle_tricks"]
+
+[sub_resource type="CanvasItemMaterial" id="Light"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="SparkFade"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Fade"]
+gradient = SubResource("SparkFade")
+
+[sub_resource type="ParticleProcessMaterial" id="Burst"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 4.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+gravity = Vector3(0, 138, 0)
+initial_velocity_min = 42.0
+initial_velocity_max = 112.0
+scale_min = 0.8
+scale_max = 2.0
+color_ramp = SubResource("Fade")
+
+[sub_resource type="ParticleProcessMaterial" id="Spray"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8, 0.25, 0)
+direction = Vector3(0, -1, 0)
+spread = 55.0
+initial_velocity_min = 68.0
+initial_velocity_max = 123.0
+gravity = Vector3(0, 750, 0)
+scale_min = 1.2
+scale_max = 2.4
+color = Color(0.22, 0.85, 1, 0.9)
+color_ramp = SubResource("Fade")
+
+[sub_resource type="ParticleProcessMaterial" id="FootDust"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2, 0.25, 0)
+direction = Vector3(0, -1, 0)
+spread = 43
+initial_velocity_min = 39
+initial_velocity_max = 64
+gravity = Vector3(0, 395, 0)
+scale_min = 1.55
+scale_max = 2.7
+color = Color(0.78, 0.75, 0.8, 0.74)
+color_ramp = SubResource("Fade")
+
+[sub_resource type="ParticleProcessMaterial" id="Foam"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(6, 0.25, 0)
+direction = Vector3(0, -1, 0)
+spread = 60
+initial_velocity_min = 16
+initial_velocity_max = 38
+gravity = Vector3(0, 290, 0)
+scale_min = 1.2
+scale_max = 2.6
+color = Color(0.65, 0.97, 1, 0.87)
+color_ramp = SubResource("Fade")
+
+[sub_resource type="ParticleProcessMaterial" id="Bubbles"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2, 0.25, 0)
+direction = Vector3(0, -1, 0)
+spread = 30
+initial_velocity_min = 12
+initial_velocity_max = 25
+gravity = Vector3(0, -49, 0)
+scale_min = 1.2
+scale_max = 2.1
+color = Color(0.34, 0.88, 1, 0.85)
+color_ramp = SubResource("Fade")
+
+[sub_resource type="ShaderMaterial" id="NeonTrail"]
+shader = ExtResource("6")
+
+[sub_resource type="CanvasItemMaterial" id="AddLight"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="NeonColors"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5)
+colors = PackedColorArray(0, 0.9411765, 1, 1, 1, 0, 0.4980392, 1)
+
+[sub_resource type="GradientTexture1D" id="Palette"]
+gradient = SubResource("NeonColors")
+
+[sub_resource type="Gradient" id="DustGradient"]
+offsets = PackedFloat32Array(0, 0.3, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.95, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="DustTint"]
+gradient = SubResource("DustGradient")
+
+[sub_resource type="GradientTexture2D" id="SpeedPixel"]
+gradient = SubResource("DustGradient")
+width = 17
+height = 2
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(1, 0)
+repeat = 2
+
+[sub_resource type="ParticleProcessMaterial" id="SpeedMotion"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(4, 18, 0)
+direction = Vector3(-1, 0, 0)
+spread = 6.0
+initial_velocity_min = 180.0
+initial_velocity_max = 290.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.15
+color_initial_ramp = SubResource("Palette")
+color_ramp = SubResource("DustTint")
+
+[sub_resource type="CapsuleShape2D" id="Body"]
+radius = 6.0
+height = 40.0
+
+[sub_resource type="ParticleProcessMaterial" id="DustMotion"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(7, 0.2, 0.2)
+direction = Vector3(0, -1, 0)
+spread = 75.0
+initial_velocity_min = 74.0
+initial_velocity_max = 146.0
+gravity = Vector3(0, 690, 0)
+scale_min = 1.25
+scale_max = 2.45
+color_initial_ramp = SubResource("Palette")
+color_ramp = SubResource("DustTint")
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+texture_filter = 1
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 3.0
+script = ExtResource("1")
+float_depth = 12.0
+
+[node name="SkateGate" type="Node" parent="."]
+script = ExtResource("gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("Body")
+
+[node name="GhostTrail" type="Node2D" parent="."]
+z_index = 1
+material = SubResource("NeonTrail")
+script = ExtResource("3")
+spacing = 16.0
+opacity = 0.66
+lifetime = 0.16
+
+[node name="SpeedLines" type="GPUParticles2D" parent="."]
+position = Vector2(-6, -19)
+texture_filter = 1
+material = SubResource("AddLight")
+z_index = 1
+emitting = false
+amount = 12
+lifetime = 0.17
+visibility_rect = Rect2(-128, -40, 256, 80)
+local_coords = false
+fixed_fps = 60
+texture = SubResource("SpeedPixel")
+process_material = SubResource("SpeedMotion")
+
+[node name="Dust" type="GPUParticles2D" parent="."]
+top_level = true
+texture_filter = 1
+material = SubResource("AddLight")
+z_index = 1
+emitting = false
+amount = 18
+lifetime = 0.21
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-96, -90, 192, 128)
+local_coords = false
+fixed_fps = 60
+process_material = SubResource("DustMotion")
+
+[node name="Visual" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("2")
+
+[node name="WheelContact" type="Marker2D" parent="Visual"]
+
+[node name="Silhouette" type="AnimatedSprite2D" parent="Visual"]
+texture_filter = 1
+sprite_frames = ExtResource("4")
+animation = &"idle"
+scale = Vector2(0.5, 0.5)
+offset = Vector2(0, -48)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
+script = ExtResource("feel")
+callback_mode_process = 0
+callback_mode_method = 1
+libraries = {
+&"": ExtResource("5")
+}
+
+[node name="CombatEffects" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("combat")
+
+[node name="FxParticles" type="GPUParticles2D" parent="."]
+texture_filter = 1
+material = SubResource("Light")
+z_index = 3
+top_level = true
+emitting = false
+amount = 18
+lifetime = 0.27
+one_shot = true
+explosiveness = 0.95
+visibility_rect = Rect2(-64, -64, 128, 128)
+local_coords = false
+fixed_fps = 60
+process_material = SubResource("Burst")
+
+[node name="WaterSplash" type="GPUParticles2D" parent="."]
+texture_filter = 1
+material = SubResource("Light")
+z_index = 3
+top_level = true
+emitting = false
+amount = 21
+lifetime = 0.31
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-72, -72, 144, 144)
+local_coords = false
+fixed_fps = 60
+process_material = SubResource("Spray")
+
+[node name="FootDust" type="GPUParticles2D" parent="."]
+texture_filter = 1
+top_level = true
+z_index = 1
+emitting = false
+amount = 5
+lifetime = 0.125
+one_shot = true
+explosiveness = 0.95
+visibility_rect = Rect2(-30, -36, 60, 60)
+local_coords = false
+fixed_fps = 60
+process_material = SubResource("FootDust")
+
+[node name="Foam" type="GPUParticles2D" parent="."]
+texture_filter = 1
+top_level = true
+z_index = 3
+emitting = false
+amount = 7
+lifetime = 0.19
+one_shot = true
+explosiveness = 0.95
+visibility_rect = Rect2(-30, -36, 60, 60)
+local_coords = false
+fixed_fps = 60
+process_material = SubResource("Foam")
+
+[node name="Bubbles" type="GPUParticles2D" parent="."]
+texture_filter = 1
+top_level = true
+z_index = 3
+emitting = false
+amount = 4
+lifetime = 0.31
+one_shot = true
+explosiveness = 0.95
+visibility_rect = Rect2(-30, -36, 60, 60)
+local_coords = false
+fixed_fps = 60
+process_material = SubResource("Bubbles")
+
+[node name="PlayerIdleController" type="Node" parent="."]
+script = ExtResource("idle_tricks")

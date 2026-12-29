@@ -1,0 +1,93 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/boss_idle.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/boss_dash_slam.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/boss_fan_shot.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/boss_hurt_death.png" id="4"]
+
+[sub_resource type="AtlasTexture" id="boss_idle_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_idle_1"]
+atlas = ExtResource("1")
+region = Rect2(416, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_idle_2"]
+atlas = ExtResource("1")
+region = Rect2(832, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_idle_3"]
+atlas = ExtResource("1")
+region = Rect2(1248, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_dash_slam_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_dash_slam_1"]
+atlas = ExtResource("2")
+region = Rect2(416, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_dash_slam_2"]
+atlas = ExtResource("2")
+region = Rect2(832, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_dash_slam_3"]
+atlas = ExtResource("2")
+region = Rect2(1248, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_fan_shot_0"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_fan_shot_1"]
+atlas = ExtResource("3")
+region = Rect2(416, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_fan_shot_2"]
+atlas = ExtResource("3")
+region = Rect2(832, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_fan_shot_3"]
+atlas = ExtResource("3")
+region = Rect2(1248, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_hurt_death_0"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_hurt_death_1"]
+atlas = ExtResource("4")
+region = Rect2(416, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_hurt_death_2"]
+atlas = ExtResource("4")
+region = Rect2(832, 0, 416, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="boss_hurt_death_3"]
+atlas = ExtResource("4")
+region = Rect2(1248, 0, 416, 192)
+filter_clip = true
+
+[resource]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("boss_idle_0")}, {"duration": 1.0, "texture": SubResource("boss_idle_1")}, {"duration": 1.0, "texture": SubResource("boss_idle_2")}, {"duration": 1.0, "texture": SubResource("boss_idle_3")}], "loop": true, "name": &"boss_idle", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("boss_dash_slam_0")}, {"duration": 1.0, "texture": SubResource("boss_dash_slam_1")}, {"duration": 1.0, "texture": SubResource("boss_dash_slam_2")}, {"duration": 1.0, "texture": SubResource("boss_dash_slam_3")}], "loop": false, "name": &"boss_dash_slam", "speed": 14.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("boss_fan_shot_0")}, {"duration": 1.0, "texture": SubResource("boss_fan_shot_1")}, {"duration": 1.0, "texture": SubResource("boss_fan_shot_2")}, {"duration": 1.0, "texture": SubResource("boss_fan_shot_3")}], "loop": false, "name": &"boss_fan_shot", "speed": 14.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("boss_hurt_death_0")}, {"duration": 1.0, "texture": SubResource("boss_hurt_death_1")}, {"duration": 1.0, "texture": SubResource("boss_hurt_death_2")}, {"duration": 1.0, "texture": SubResource("boss_hurt_death_3")}], "loop": false, "name": &"boss_hurt_death", "speed": 14.0}
+]

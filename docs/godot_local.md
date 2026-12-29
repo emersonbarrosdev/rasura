@@ -1,0 +1,18 @@
+# Godot 4.8 no projeto Rasura
+
+Abra o [índice local completo em inglês](godot-4.8/index.html) pelo navegador para consultar o manual, os tutoriais e as classes sem internet. A consulta direta por arquivo também funciona com o editor de texto. As páginas externas, como vídeos, dependem de conexão.
+
+Em 20 de dezembro de 2026, o editor instalado informou `4.8.stable.official.6b1d9928d`. A [distribuição HTML oficial](https://docs.godotengine.org/en/stable/#offline-documentation) veio do [pacote estável do projeto Godot](https://nightly.link/godotengine/godot-docs/workflows/build_offline_docs/master/godot-docs-html-stable.zip). O índice e `_static/documentation_options.js` identificam a versão 4.8. O pacote contém 5.217 arquivos, incluindo 1.639 páginas HTML. A verificação comparou cada caminho e tamanho com a entrada correspondente no ZIP. A soma SHA-256 calculada localmente para o ZIP foi `92C5250DB07AB31FAF02D2E588099D85577D41ABD92671CFD922650849919C14`.
+
+A pasta `docs` contém `.gdignore`. A consulta fica fora da importação de recursos e dos pacotes de jogo. Conserve os créditos e a licença que acompanham o manual. Ao atualizar o motor confirme a versão antes de substituir o manual, pois o endereço do pacote estável acompanha a versão corrente.
+
+## Onde consultar para mexer em Sete Pontes
+
+| Trabalho | Manual e API locais | Aplicação |
+| --- | --- | --- |
+| Criar uma pose | [Animação 2D](godot-4.8/tutorials/2d/2d_sprite_animation.html), [AtlasTexture](godot-4.8/classes/class_atlastexture.html), [SpriteFrames](godot-4.8/classes/class_spriteframes.html) | Cada célula tem o corpo inteiro. Confira o pulso, os dois tênis e o boné no [gerador de poses](../tools/pisada_87.gd) e nas [trilhas](../tools/marcha_87.gd). Execute [os testes de movimento em Sete Pontes](../tests/personas_87.gd). |
+| Controlar o ciclo | [AnimatedSprite2D](godot-4.8/classes/class_animatedsprite2d.html), [AnimationPlayer](godot-4.8/classes/class_animationplayer.html), [AnimationMixer](godot-4.8/classes/class_animationmixer.html), [trilhas](godot-4.8/tutorials/animation/animation_track_types.html) | [Atuação](../game/atuacao_87.gd) usa uma linha de tempo de processamento manual. A distância percorrida determina a posição em segundos. `set_frame_and_progress` mantém a fração de exposição do desenho. |
+| Conferir velocidade e câmera | [CharacterBody2D](godot-4.8/classes/class_characterbody2d.html), [Camera2D](godot-4.8/classes/class_camera2d.html), [AnimatableBody2D](godot-4.8/classes/class_animatablebody2d.html) | [Herói](../game/heroi.gd) desconta o movimento horizontal do suporte. [Linha](../game/linha.gd) preserva a escala e abre a lente na travessia contínua para o bar. |
+| Compor o piso | [TileMaps](godot-4.8/tutorials/2d/using_tilemaps.html), [CanvasItem](godot-4.8/classes/class_canvasitem.html) | [Cenário](../game/sete_pontes.gd) repete regiões do atlas de ferro. As fachadas usam ilustrações independentes. A malha de colisão vem do mapa. |
+| Regular o neon | [Luz e sombra 2D](godot-4.8/tutorials/2d/2d_lights_and_shadows.html), [canvas_item](godot-4.8/tutorials/shaders/shader_reference/canvas_item_shader.html) | [Luzes](../game/luzes_87.gdshader) recebe o relógio da fase e as coordenadas do mundo. Teste a pausa, a redução de efeitos com H e a leitura do salto com a lâmpada acesa. |
+| Rever a cadência | [Movie Maker](godot-4.8/tutorials/animation/creating_movies.html) | Compare [teste de percurso](../tests/linha.gd), [vídeo a 60 fps](../build/Rasura.mp4) e [sequência de passos](../build/qa/flamingo_passos.png). A gravação de passo fixo e a velocidade de exibição no aparelho são medições diferentes. |

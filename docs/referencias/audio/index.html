@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rasura • Mesa de som</title>
+<link rel="stylesheet" href="mesa.css">
+<body>
+<header><div class="frame bar"><strong><i></i>RASURA</strong><span>SETE PONTES &nbsp; / &nbsp; 1987</span><a href="#fontes">Fontes e licenças ↘</a></div></header>
+<main class="frame">
+<section class="mixer" aria-label="Comparação de versões">
+<div class="title"><div><div class="micro">ENSAIO 01 &nbsp; / &nbsp; DO CAIS À CISTERNA</div>
+<h1>Mesa de som</h1></div><label class="vol">Volume <input type="range" min="0" max="100" value="65" id="volume"></label></div>
+<div id="versions" role="group" aria-label="Versões do ensaio">
+<button data-id="a" aria-pressed="true"><b>A</b><span>Original<small>Sons atuais da demo</small></span></button>
+<button data-id="b" aria-pressed="false"><b>B</b><span>Novos efeitos<small>Mesma trilha de A</small></span></button>
+<button data-id="c" aria-pressed="false"><b>C</b><span>Novas trilhas<small>Mesmos efeitos de B</small></span></button>
+</div>
+<div class="transport"><button id="toggle" aria-label="Tocar ensaio">▶</button>
+<div class="wave"><canvas width="1000" height="80" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="16" step=".01" value="0" aria-label="Posição no ensaio"></div>
+<output id="time">0:00 / 0:16</output></div>
+<div id="marks" aria-label="Pular para um evento"></div>
+<p class="hint">Dê play e troque entre A, B e C sem perder o ponto. As três mixagens têm o mesmo volume integrado.</p>
+</section>
+<section id="library">
+<div class="title"><h2>Acervo <small id="count"></small></h2><input type="search" id="search" aria-label="Buscar som, autor ou arquivo" placeholder="Buscar som, autor ou arquivo"></div>
+<nav id="filters" aria-label="Filtrar o acervo"></nav>
+<div class="scroll"><table><thead><tr><th>Som</th><th>Fonte</th><th>Tempo</th><th>Arquivo</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint" id="message" role="status"></p>
+</section>
+<footer id="fontes"><h2>Fontes e licenças</h2>
+<p>As faixas de Rasura ficam no jogo. Os arquivos de referência e as três mixagens ficam fora da exportação. Os links na coluna Fonte abrem a página de cada pacote ou gravação.</p>
+<p>Os sons externos estão catalogados como <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br">CC0 1.0</a>. Os pacotes da Kenney vieram do <a href="https://github.com/Mcamento8/open-game-sfx-index/blob/34bbe8b525b5ceff3804915ea745532af11f6055/ATTRIBUTION.md">Open Game SFX Index</a>. Os arquivos do Freesound são prévias públicas em MP3. <a href="README.md">Créditos e detalhes ↗</a></p>
+<p>Para explorar outras opções, abra <a href="https://sfxr.me/">jsfxr</a> ou consulte <a href="https://pixabay.com/music/electronic-galactic-circuit-1984-471179/">Galactic Circuit 1984</a> e <a href="https://pixabay.com/music/video-games-chiptune-boss-fight-music-265080/">Chiptune Boss Fight Music</a> no Pixabay. A <a href="https://pixabay.com/service/license-summary/">licença do Pixabay</a> restringe a redistribuição de arquivos avulsos. Essas duas faixas ficam só nos links.</p>
+</footer>
+</main>
+<script src="catalogo.js"></script>
+<script src="mesa.js"></script>
+</body></html>

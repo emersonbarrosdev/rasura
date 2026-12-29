@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/combat/arena_hud.tscn" id="hud"]
+
+[ext_resource type="Script" path="res://scripts/core/level_root.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/combat/arena_player.tscn" id="skater"]
+[ext_resource type="Texture2D" path="res://assets/ambiente/galeria_87.png" id="bg"]
+[ext_resource type="Script" path="res://scripts/world/secret_capsule_zone.gd" id="capsule"]
+[ext_resource type="FontFile" path="res://assets/fontes/Jersey10-Regular.ttf" id="type"]
+[ext_resource type="Script" path="res://scripts/world/capsule_panel.gd" id="panel"]
+
+[ext_resource type="Script" path="res://scripts/world/biome_zone.gd" id="biome_zone"]
+[ext_resource type="Resource" path="res://scripts/world/underworld_mud.tres" id="mud"]
+
+[sub_resource type="RectangleShape2D" id="CapsuleBounds"]
+size = Vector2(56, 88)
+
+[sub_resource type="RectangleShape2D" id="MudZone"]
+size = Vector2(384, 480)
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+size = Vector2(384, 46)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(16, 480)
+
+[node name="Submundo" type="Node2D"]
+texture_filter = 1
+script = ExtResource("level")
+biome_policy = ExtResource("mud")
+default_return_scene = "res://scenes/levels/cidade_flutuante.tscn"
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+texture_filter = 4
+position = Vector2(192, 108)
+texture = ExtResource("bg")
+scale = Vector2(0.23, 0.23)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape2D" parent="Ground"]
+position = Vector2(192, 193)
+shape = SubResource("Floor")
+
+[node name="Left" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-8, 100)
+shape = SubResource("Wall")
+
+[node name="Right" type="CollisionShape2D" parent="Ground"]
+position = Vector2(392, 100)
+shape = SubResource("Wall")
+
+[node name="Pier" type="Polygon2D" parent="Ground"]
+color = Color(0.035, 0.03, 0.077, 0.93)
+polygon = PackedVector2Array(0,170, 384,170, 384,176, 376,176, 336,216, 0,216)
+
+[node name="Edge" type="Line2D" parent="Ground"]
+points = PackedVector2Array(0,170, 384,170, 384,176)
+width = 2.0
+default_color = Color(0.22, 0.87, 0.86, 1)
+
+[node name="Lamp" type="Marker2D" parent="."]
+position = Vector2(197, 170)
+
+[node name="SecretCapsule" type="Area2D" parent="."]
+position = Vector2(345, 170)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("capsule")
+
+[node name="Trigger" type="CollisionShape2D" parent="SecretCapsule"]
+position = Vector2(0, -44)
+shape = SubResource("CapsuleBounds")
+
+[node name="Overlay" type="CanvasLayer" parent="SecretCapsule"]
+layer = 10
+
+[node name="Seal" type="Control" parent="SecretCapsule/Overlay"]
+visible = false
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("panel")
+symbol_font = ExtResource("type")
+
+[node name="Mud" type="Area2D" parent="."]
+position = Vector2(192, 100)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+priority = 10
+script = ExtResource("biome_zone")
+policy = ExtResource("mud")
+
+[node name="Bounds" type="CollisionShape2D" parent="Mud"]
+shape = SubResource("MudZone")
+
+[node name="Fighters" type="Node2D" parent="."]
+
+[node name="Player" parent="Fighters" instance=ExtResource("skater")]
+position = Vector2(79, 170)
+
+[node name="Indicators" parent="." instance=ExtResource("hud")]

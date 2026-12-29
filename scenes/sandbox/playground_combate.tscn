@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/combat/arena_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/combat/arena_player.tscn" id="skater"]
+[ext_resource type="PackedScene" path="res://scenes/fx/ink_burst.tscn" id="burst"]
+[ext_resource type="Texture2D" path="res://assets/ambiente/baia_87.png" id="bay"]
+[ext_resource type="Texture2D" path="res://assets/ambiente/terminal_87.png" id="arcade"]
+[ext_resource type="Texture2D" path="res://assets/ambiente/discos_87.png" id="records"]
+[ext_resource type="Texture2D" path="res://assets/ambiente/ferro_87.png" id="pier"]
+[ext_resource type="Script" path="res://scripts/single_screen.gd" id="root"]
+[ext_resource type="Script" path="res://scripts/camera/arena_camera_rig.gd" id="rig"]
+[ext_resource type="Script" path="res://scripts/quay_backdrop.gd" id="bg"]
+[ext_resource type="Shader" path="res://game/luzes_87.gdshader" id="neon"]
+[ext_resource type="Script" path="res://scripts/enemies/single_enemy_respawn.gd" id="enemy"]
+[ext_resource type="Script" path="res://scripts/combat/strike_area.gd" id="hit"]
+[ext_resource type="SpriteFrames" path="res://art/criaturas/borrador.tres" id="ink"]
+[ext_resource type="Shader" path="res://game/vespera/hit_flash.gdshader" id="flash"]
+
+[ext_resource type="Script" path="res://scripts/world/biome_zone.gd" id="biome_zone"]
+[ext_resource type="Resource" path="res://scripts/world/underworld_mud.tres" id="mud"]
+[ext_resource type="Resource" path="res://scripts/world/urban_dock.tres" id="dock"]
+
+[sub_resource type="RectangleShape2D" id="DockZone"]
+size = Vector2(480, 480)
+
+[sub_resource type="RectangleShape2D" id="MudStrip"]
+size = Vector2(72, 4)
+
+[sub_resource type="ShaderMaterial" id="Lights"]
+shader = ExtResource("neon")
+
+[sub_resource type="ShaderMaterial" id="Flash"]
+resource_local_to_scene = true
+shader = ExtResource("flash")
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+resource_local_to_scene = true
+size = Vector2(520, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+resource_local_to_scene = true
+size = Vector2(16, 340)
+
+[sub_resource type="RectangleShape2D" id="Ledge"]
+resource_local_to_scene = true
+size = Vector2(80, 8)
+
+[sub_resource type="RectangleShape2D" id="Enemy"]
+resource_local_to_scene = true
+size = Vector2(22, 37)
+
+[sub_resource type="RectangleShape2D" id="BorradorHurt"]
+resource_local_to_scene = true
+size = Vector2(28, 40)
+
+[sub_resource type="RectangleShape2D" id="BorradorHit"]
+resource_local_to_scene = true
+size = Vector2(31, 24)
+
+[node name="PlaygroundCombate" type="Node2D" node_paths=PackedStringArray("markers")]
+texture_filter = 1
+script = ExtResource("root")
+standalone = true
+ink_burst = ExtResource("burst")
+markers = NodePath("Ground/Markers")
+
+[node name="Quay" type="Node2D" parent="."]
+z_index = -4
+material = SubResource("Lights")
+script = ExtResource("bg")
+bay = ExtResource("bay")
+arcade = ExtResource("arcade")
+records = ExtResource("records")
+pier = ExtResource("pier")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Markers" type="Node2D" parent="Ground"]
+
+[node name="Cais" type="Marker2D" parent="Ground/Markers"]
+position = Vector2(168, 216)
+
+[node name="Floor" type="CollisionShape2D" parent="Ground"]
+position = Vector2(240, 248)
+shape = SubResource("Floor")
+
+[node name="Left" type="CollisionShape2D" parent="Ground"]
+position = Vector2(0, 110)
+shape = SubResource("Wall")
+
+[node name="Right" type="CollisionShape2D" parent="Ground"]
+position = Vector2(480, 110)
+shape = SubResource("Wall")
+
+[node name="Ledge" type="CollisionShape2D" parent="Ground"]
+position = Vector2(48, 160)
+shape = SubResource("Ledge")
+
+[node name="UrbanDock" type="Area2D" parent="Ground"]
+position = Vector2(240, 96)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("biome_zone")
+policy = ExtResource("dock")
+
+[node name="Bounds" type="CollisionShape2D" parent="Ground/UrbanDock"]
+shape = SubResource("DockZone")
+
+[node name="Mud" type="Area2D" parent="Ground"]
+position = Vector2(392, 216)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+priority = 10
+script = ExtResource("biome_zone")
+policy = ExtResource("mud")
+
+[node name="Contact" type="CollisionShape2D" parent="Ground/Mud"]
+shape = SubResource("MudStrip")
+
+[node name="Silt" type="Polygon2D" parent="Ground/Mud"]
+color = Color(0.408, 0.231, 0.2, 1)
+polygon = PackedVector2Array(-36,0, -28,-2, -24,-2, -24,-1, -10,-1, -10,-3, -2,-3, -2,-2, 16,-2, 16,-1, 26,-1, 26,-2, 32,-2, 36,0, 36,3, 25,3, 25,5, 20,5, 20,3, -16,3, -16,4, -26,4, -26,3, -36,3)
+
+[node name="Edge" type="Line2D" parent="Ground/Mud"]
+points = PackedVector2Array(-36,0, -30,0, -30,-1, -24,-1, -24,0, -10,0, -10,-2, -2,-2, -2,-1, 16,-1, 16,0, 26,0, 26,-1, 32,-1, 32,0, 36,0)
+width = 1.5
+default_color = Color(0.925, 0.678, 0.384, 1)
+
+[node name="Fighters" type="Node2D" parent="."]
+
+[node name="Player" parent="Fighters" instance=ExtResource("skater")]
+position = Vector2(128, 216)
+
+[node name="Borrador" type="CharacterBody2D" parent="Fighters" node_paths=PackedStringArray("player") groups=["enemies"]]
+position = Vector2(316, 216)
+disable_mode = 2
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("enemy")
+player = NodePath("../Player")
+respawn_delay = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fighters/Borrador"]
+position = Vector2(0, -18.5)
+shape = SubResource("Enemy")
+
+[node name="Creature" type="AnimatedSprite2D" parent="Fighters/Borrador"]
+texture_filter = 1
+material = SubResource("Flash")
+sprite_frames = ExtResource("ink")
+animation = &"enemy_patrol"
+offset = Vector2(0, -28)
+
+[node name="Hurtbox" type="Area2D" parent="Fighters/Borrador" groups=["hurtboxes"]]
+disable_mode = 2
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fighters/Borrador/Hurtbox"]
+position = Vector2(0, -21)
+shape = SubResource("BorradorHurt")
+
+[node name="Hitbox" type="Area2D" parent="Fighters/Borrador"]
+disable_mode = 2
+collision_layer = 0
+collision_mask = 16
+monitoring = false
+monitorable = false
+script = ExtResource("hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fighters/Borrador/Hitbox"]
+position = Vector2(0, 0)
+shape = SubResource("BorradorHit")
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(240, 135)
+zoom = Vector2(0.8, 0.8)
+process_callback = 0
+script = ExtResource("rig")
+target = NodePath("../Fighters/Player")
+
+[node name="Overlay" parent="." instance=ExtResource("hud")]

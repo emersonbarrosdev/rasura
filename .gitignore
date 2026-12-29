@@ -1,0 +1,14 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+/build/
+*.keystore
+*.jks
+.env
+.env.*
+*.log
+Thumbs.db
+.DS_Store
+/tools/node_modules/
+/docs/godot-4.8/
